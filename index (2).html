@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>احتفال القلوب والقصاصات</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffc0cb; /* خلفية وردي */
+            overflow: hidden;
+            height: 100vh;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        /* تأثير القلوب التلقائية */
+        .heart {
+            position: absolute;
+            color: #ff4d6d;
+            font-size: 20px;
+            pointer-events: none;
+            animation: moveUp 5s linear infinite;
+            opacity: 0;
+            z-index: 1;
+        }
+
+        @keyframes moveUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* قصاصات الورق الملونة (التأثير عند الدوسة) */
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            pointer-events: none;
+            z-index: 10;
+            opacity: 1;
+            animation: explode 2.5s ease-out forwards; /* مدة أطول */
+        }
+
+        @keyframes explode {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                /* القصاصات هتنزل لتحت بعد الانفجار */
+                transform: translate(var(--dx), var(--dy)) rotate(var(--rotate));
+                opacity: 0;
+            }
+        }
+        h1 {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>😘 حطي صباعك يا ست البنات </h1>
+    </style>
+</head>
+<body>
+
+    <script>
+        // 1. إنشاء القلوب التلقائية في الخلفية
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+        setInterval(createHeart, 400);
+
+        // 2. إنشاء قصاصات الورق عند الضغط (Confetti)
+        window.addEventListener('click', (e) => {
+            const colors = ['#ff0000', '#ffd700', '#00ff00', '#00ffff', '#ff00ff', '#ffffff', '#ff9100'];
+            const amount = 40; // عدد القصاصات (أكثر بكثير)
+
+            for (let i = 0; i < amount; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti-piece');
+                
+                // اختيار لون عشوائي
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                
+                // مكان الدوسة
+                confetti.style.left = e.clientX + 'px';
+                confetti.style.top = e.clientY + 'px';
+
+                // حساب مسافات عشوائية أكبر للانفجار
+                const dx = (Math.random() - 0.5) * 400 + 'px'; // انتشار أفقي واسع
+                const dy = (Math.random() * 600 - 200) + 'px'; // انتشار رأسي وسقوط لأسفل
+                const rotate = (Math.random() * 720) + 'deg';
+
+                confetti.style.setProperty('--dx', dx);
+                confetti.style.setProperty('--dy', dy);
+                confetti.style.setProperty('--rotate', rotate);
+
+                // شكل عشوائي (مربع أو دائرة)
+                if (Math.random() > 0.5) {
+                    confetti.style.borderRadius = '50%';
+                }
+
+                document.body.appendChild(confetti);
+
+                // حذف القصاصة بعد انتهاء الوقت
+                setTimeout(() => confetti.remove(), 2500);
+            }
+        });
+    </script>
+</body>
+</html>
